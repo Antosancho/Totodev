@@ -1,0 +1,5 @@
+Skill escrita para TotoDev a partir del manual y el código de Bombadil (no es una copia de upstream).
+Repositorio: https://github.com/antithesishq/bombadil
+Commit leído: 5461939f0c9876d10b52d6fe9fcd4319ed315a53 (2026-11-26), versión 0.8.0
+Fuentes: docs/manual/src/*.md, lib/bombadil-cli/src/browser.rs, lib/bombadil/src/specification/**, lib/nix/npm-package.nix
+Para actualizar: revisar CHANGELOG.md de upstream y los flags con `bombadil <driver> <comando> --help`.

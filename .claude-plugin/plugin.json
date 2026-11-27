@@ -1,0 +1,57 @@
+{
+  "name": "totodev",
+  "version": "0.5.0",
+  "description": "TotoDev: equipo de desarrollo coordinado en Claude Code. El director reparte por tipo de tarea y modo, el planificador diseña con principios de Pstack, los programadores ejecutan con Ponytail en modelos baratos (OpenCode) y el revisor controla. Paso de diseño de UI previo (pedido/entrega por archivos), React, Electron Forge, Modern Web, test UX, Bombadil y lectura de comprobantes con IA. Se configura al habilitarlo.",
+  "author": {
+    "name": "Antonio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "director",
+    "ponytail",
+    "pstack",
+    "thermo-nuclear",
+    "react",
+    "electron",
+    "opencode",
+    "bombadil"
+  ],
+  "userConfig": {
+    "usuario": {
+      "type": "string",
+      "title": "Tu nombre",
+      "description": "Cómo te nombran el director y los demás roles (por ejemplo: Ana).",
+      "required": true
+    },
+    "idioma": {
+      "type": "string",
+      "title": "Idioma de las respuestas",
+      "description": "Idioma de respuestas, informes y revisiones (por ejemplo: español rioplatense, español neutro, English).",
+      "default": "español rioplatense"
+    },
+    "modelo_ejecutor": {
+      "type": "string",
+      "title": "Modelo ejecutor (OpenCode)",
+      "description": "ID del modelo barato con tool calling que usa OpenCode para programar, tal como lo acepta 'opencode run --model'.",
+      "default": "openrouter/deepseek/deepseek-v4.1-flash"
+    },
+    "modelo_respaldo": {
+      "type": "string",
+      "title": "Modelo de respaldo (OpenCode)",
+      "description": "ID del modelo para el intento 2, idealmente de otro laboratorio. También barato.",
+      "default": "openrouter/z-ai/glm-5.3-flash"
+    },
+    "carpeta_diseno": {
+      "type": "string",
+      "title": "Carpeta de diseño",
+      "description": "Carpeta del repo con pedidos y entregas de diseño de UI. Un proyecto la puede cambiar con la línea 'TotoDev diseño: <carpeta>' en su CLAUDE.md.",
+      "default": "design/"
+    },
+    "disenador": {
+      "type": "string",
+      "title": "Dónde se diseña",
+      "description": "Dónde trabajás el diseño de UI con el diseñador; aparece en el mensaje del pedido (por ejemplo: la app de Claude, Figma).",
+      "default": "la app de Claude"
+    }
+  }
+}

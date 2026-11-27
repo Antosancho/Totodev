@@ -1,0 +1,1 @@
+cursor/plugins main (41e40093) - copiado 2026-11-25 - pstack 0.15.46

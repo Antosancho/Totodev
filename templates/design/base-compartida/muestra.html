@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Base compartida: muestra</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="componentes.css">
+<style>
+  body { margin: 0; padding: var(--td-esp-8); background: var(--td-fondo); color: var(--td-texto); font: var(--td-texto-base)/var(--td-interlineado) var(--td-fuente); }
+  h1 { font-size: var(--td-texto-xl); font-weight: var(--td-peso-fuerte); line-height: var(--td-interlineado-titulo); margin: 0 0 var(--td-esp-1); }
+  h2 { font-size: var(--td-texto-lg); font-weight: var(--td-peso-fuerte); margin: 0 0 var(--td-esp-3); }
+  p { color: var(--td-texto-2); margin: 0 0 var(--td-esp-6); }
+  section { background: var(--td-superficie); border: 1px solid var(--td-borde); border-radius: var(--td-radio-lg); padding: var(--td-esp-6); margin-bottom: var(--td-esp-6); }
+  .fila { display: flex; flex-wrap: wrap; gap: var(--td-esp-3); align-items: center; }
+  .grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--td-esp-4); }
+  .muestras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--td-esp-2); }
+  .muestra { border: 1px solid var(--td-borde-suave); border-radius: var(--td-radio); overflow: hidden; font-size: var(--td-texto-xs); }
+  .muestra i { display: block; height: 40px; }
+  .muestra span { display: block; padding: var(--td-esp-1) var(--td-esp-2); color: var(--td-texto-2); font-family: var(--td-fuente-mono); }
+  .total { font-size: var(--td-texto-3xl); font-weight: var(--td-peso-fuerte); font-variant-numeric: tabular-nums; }
+  .cabecera { display: flex; justify-content: space-between; align-items: start; }
+</style>
+</head>
+<body>
+<div class="cabecera">
+  <div>
+    <h1>Base compartida</h1>
+    <p>Tokens y componentes comunes. Cada proyecto hereda esto y agrega lo propio en su SISTEMA.md.</p>
+  </div>
+  <div class="td-campo">
+    <label for="tema">Tema</label>
+    <select id="tema"><option value="">Claro</option><option value="oscuro">Oscuro</option></select>
+  </div>
+</div>
+
+<section>
+  <h2>Colores por rol</h2>
+  <div class="muestras" id="muestras"></div>
+</section>
+
+<section>
+  <h2>Botones</h2>
+  <div class="fila">
+    <button class="td-boton td-boton--primario td-boton--grande">Cobrar <kbd class="td-atajo">F12</kbd></button>
+    <button class="td-boton td-boton--primario">Guardar cliente</button>
+    <button class="td-boton">Cancelar</button>
+    <button class="td-boton td-boton--peligro">Anular venta</button>
+    <button class="td-boton td-boton--fantasma">Ver detalle</button>
+    <button class="td-boton td-boton--primario" aria-busy="true">Cobrar</button>
+    <button class="td-boton" disabled>Exportar</button>
+  </div>
+</section>
+
+<section>
+  <h2>Campos</h2>
+  <div class="grilla">
+    <div class="td-campo">
+      <label for="c1">Buscar producto</label>
+      <input id="c1" placeholder="Código o nombre, por ejemplo: yerba">
+      <span class="td-ayuda">F2 para volver acá</span>
+    </div>
+    <div class="td-campo">
+      <label for="c2">Paga con</label>
+      <input id="c2" class="td-num" value="10.000,00">
+    </div>
+    <div class="td-campo">
+      <label for="c3">CUIT</label>
+      <input id="c3" aria-invalid="true" aria-describedby="e3" value="20-1234">
+      <span class="td-error" id="e3">El CUIT tiene 11 números. Revisalo para hacer factura A.</span>
+    </div>
+    <div class="td-campo">
+      <label for="c4">Medio de pago</label>
+      <select id="c4"><option>Efectivo</option><option>Débito</option><option>Transferencia</option></select>
+    </div>
+    <div class="td-campo">
+      <label for="c5">Vendedor</label>
+      <input id="c5" disabled value="Caja 1">
+    </div>
+    <div>
+      <div class="td-campo"><span class="td-ayuda">Total a cobrar</span></div>
+      <div class="total">$ 8.540,00</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Tabla</h2>
+  <table class="td-tabla">
+    <thead><tr><th>Comprobante</th><th>Cliente</th><th>Fecha</th><th class="td-num">Importe</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr tabindex="0"><td>B 0003-00001234</td><td>Almacén Los Tilos</td><td>12/12/2026</td><td class="td-num">$ 8.540,00</td><td><span class="td-estado td-estado--exito">Cobrada</span></td></tr>
+      <tr tabindex="0" aria-selected="true"><td>B 0003-00001233</td><td>Consumidor final</td><td>12/12/2026</td><td class="td-num">$ 1.120,50</td><td><span class="td-estado td-estado--info">En cuenta</span></td></tr>
+      <tr tabindex="0"><td>A 0002-00000452</td><td>Distribuidora Sur SRL</td><td>05/12/2026</td><td class="td-num">$ 245.300,00</td><td><span class="td-estado td-estado--aviso">Vence hoy</span></td></tr>
+      <tr tabindex="0"><td>A 0002-00000431</td><td>Kiosco Central</td><td>18/11/2026</td><td class="td-num">$ 37.400,00</td><td><span class="td-estado td-estado--peligro">Vencida</span></td></tr>
+      <tr tabindex="0"><td>B 0003-00001190</td><td>Consumidor final</td><td>18/11/2026</td><td class="td-num">$ 99,90</td><td><span class="td-estado">Anulada</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<script>
+  const roles = ['fondo','superficie','superficie-2','borde-suave','borde','borde-control','texto','texto-2','texto-3','marca','acento','acento-fondo','acento-texto','foco','peligro','peligro-fondo','exito','exito-fondo','aviso','aviso-fondo'];
+  const caja = document.getElementById('muestras');
+  function pintar() {
+    const css = getComputedStyle(document.documentElement);
+    caja.innerHTML = roles.map(r => `<div class="muestra"><i style="background:var(--td-${r})"></i><span>${r}<br>${css.getPropertyValue('--td-' + r).trim()}</span></div>`).join('');
+  }
+  document.getElementById('tema').addEventListener('change', e => {
+    if (e.target.value) document.documentElement.dataset.tema = e.target.value; else delete document.documentElement.dataset.tema;
+    pintar();
+  });
+  pintar();
+</script>
+</body>
+</html>

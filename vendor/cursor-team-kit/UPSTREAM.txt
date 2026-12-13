@@ -1,1 +1,1 @@
-cursor/plugins main (41e40093) - copiado 2026-11-25
+cursor/plugins main (67f6abc) - copiado 2026-12-13

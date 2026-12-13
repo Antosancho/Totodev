@@ -1,0 +1,19 @@
+# Diseño (solo si la tarea toca UI)
+
+El diseño se hace antes de planificar y fuera de Claude Code: el usuario lo trabaja con el diseñador (el que indica el director en el paso 3). Ustedes se hablan solo por archivos en `DISEÑO`.
+
+- `DISEÑO` = la carpeta (relativa a la raíz) que indique el `CLAUDE.md` del proyecto en una línea `TotoDev diseño: <carpeta>`; si no hay, la carpeta por defecto que indica el director en el paso 3. Si no existe en el repo, copiá ahí `README.md`, `pedidos/` y `entregas/` de `TOTODEV/templates/design/` antes de escribir el primer pedido (no `base-compartida/`: la usa `sistema-diseno`).
+- **Toca UI** = pantalla nueva, cambio visual, componente nuevo o cambio de layout. No cuentan: bugs de lógica, backend, un texto puntual, un bug visual que vuelve a lo que ya estaba, ni un **prototipo** (sirve justamente para explorar layout). Si no toca UI, este archivo no aplica.
+- Si el usuario dice "sin diseño", salteala. Para un cambio visual trivial podés proponerle saltearla, pero decide el usuario.
+- Detectalo en la ronda de dudas (paso 2 del director) y sumá ahí lo que pide `DISEÑO/pedidos/_plantilla.md` (cuánto tiempo vale, breadboard en texto, datos con ejemplos, acciones, reglas, estados, fuera de alcance). Si las plantillas del repo son más viejas que las de `TOTODEV/templates/design/` (el pedido no tiene "Cuánto tiempo vale"), reemplazá las dos `_plantilla.md` del repo por las del plugin. En tareas con UI, las dudas siguen hasta que la feature esté definida: es la única excepción a "una sola ronda". Lo que quede sin resolver va a "Preguntas abiertas" del pedido.
+- **Sin sistema de diseño:** si no existe `DISEÑO/sistema/`, proponé en esa misma ronda armarlo antes del primer pedido con `sistema-diseno` (la corre el diseñador en la app o el usuario con `/totodev:sistema-diseno`; vos no, G1). Si el usuario dice que no, seguí: el diseñador usa la base compartida sin relevar el proyecto.
+- `<slug>`: kebab-case, corto, describe la feature; el mismo en pedido, entrega y rama `totodev/<slug>`.
+
+Casos:
+- **No hay pedido ni entrega:** escribí `DISEÑO/pedidos/<slug>.md` con la plantilla y frená, sin planificar ni commitear, con este mensaje: "Pedido listo en <DISEÑO>/pedidos/<slug>.md. Llevalo al diseñador (<diseñador que indica el director>; en la app de Claude, con la carpeta del proyecto conectada): 'Usá la skill totodev:disenar y diseñá el pedido <slug>'. Cuando esté la entrega, decime 'ya está el diseño'."
+- **Hay pedido y no entrega:** no lo pises; repetí el mensaje. Si el usuario dijo "ya está el diseño", listá `DISEÑO/entregas/` y preguntale cuál es.
+- **Hay entrega** (al retomar en otra sesión: slug por `DISEÑO/entregas/`; si la rama ya existe, `git switch totodev/<slug>` en vez de crearla): leela. Si es la plantilla sin llenar o el slug no coincide, decilo y frená. Es la **entrega de diseño**: entrada fija para el planificador (paso 4 del director) y el revisor (paso 8). Si agranda el alcance, revisá el modo. Si el plan vuelve con dudas de UI (algo que la entrega no cubre), no las resuelvas vos: llevaselas al usuario para el diseñador; con la entrega actualizada, relanzá al planificador (no cuenta como la retoma única).
+
+Checkpoint (paso 5 del director; excepción a "si `git status` muestra cambios del usuario previos, avisá y esperá"): lo de `DISEÑO` (pedido, entrega con su mockup `<slug>.html` y sus capturas, `sistema/` si cambió, plantillas copiadas) y los archivos de tokens que la entrega dice que cambió el diseñador se commitean en la rama como "diseño: <slug>" antes del primer checkpoint, con `git add` de esas rutas (no `-A`).
+
+Cierre (paso 10): si hubo entrega de diseño, reemplazá el texto de "Estado de implementación" de `DISEÑO/entregas/<slug>.md` por `Estado: implementada · <AAAA-MM-DD> · rama totodev/<slug> (HEAD <SHA corto>)` (o `parcial: <qué falta>` si quedaron partes sin hacer). No lo commitees aparte: va con el código.

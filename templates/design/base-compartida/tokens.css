@@ -1,0 +1,124 @@
+/* Base compartida v1: tokens por rol. Fuente única: TOTODEV/templates/design/base-compartida/.
+   sistema-diseno lo copia como bloque "Base" del archivo de tokens de cada proyecto; lo propio va en el bloque "Proyecto".
+   Reglas y porqués: BASE.md. Contraste verificado (AA) en claro y oscuro. */
+
+:root {
+  /* Fondos */
+  --td-fondo: #f3f5f7;          /* detrás de todo */
+  --td-superficie: #fcfdfd;     /* paneles, tarjetas, campos, tablas */
+  --td-superficie-2: #eaeef2;   /* encabezado de tabla, fila con hover, zona hundida */
+
+  /* Bordes */
+  --td-borde-suave: #dfe4ea;    /* separadores entre filas y secciones */
+  --td-borde: #c8d0d9;          /* contorno de tarjetas y paneles */
+  --td-borde-control: #7b8794;  /* contorno de campos y botones secundarios (≥ 3:1) */
+
+  /* Texto */
+  --td-texto: #18212c;          /* principal */
+  --td-texto-2: #475467;        /* secundario: etiquetas, encabezados de tabla, ayudas */
+  --td-texto-3: #667385;        /* placeholder y deshabilitado */
+
+  /* Marca y acento (azul marino neutro: reemplazalo por tu marca) */
+  --td-marca: #0a1826;
+  --td-acento: #1e5a8e;         /* botón primario, selección fuerte */
+  --td-acento-hover: #174a76;
+  --td-acento-fondo: #e6eef7;   /* fila seleccionada, insignia informativa */
+  --td-acento-borde: #a8c1db;
+  --td-acento-texto: #1b5185;   /* links y texto de acento sobre fondo claro */
+  --td-sobre-acento: #fcfdfd;   /* texto sobre --td-acento, --td-peligro o --td-exito */
+  --td-foco: #2a6db0;           /* anillo de foco */
+
+  /* Estados */
+  --td-peligro: #b42318;
+  --td-peligro-fondo: #fdecea;
+  --td-peligro-texto: #a01f15;
+  --td-exito: #18794e;
+  --td-exito-fondo: #e5f4ec;
+  --td-exito-texto: #146a44;
+  --td-aviso: #e9a23b;          /* con --td-sobre-aviso encima, nunca texto claro */
+  --td-sobre-aviso: #18212c;
+  --td-aviso-fondo: #fdf3e0;
+  --td-aviso-texto: #8a4a06;
+
+  /* Tipografía: la del sistema, sin descargar nada */
+  --td-fuente: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --td-fuente-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --td-texto-xs: 12px;   /* pie, marcas de tiempo */
+  --td-texto-sm: 13px;   /* encabezados de tabla, ayudas, insignias */
+  --td-texto-base: 14px; /* tablas, formularios, menús */
+  --td-texto-md: 16px;   /* cuerpo de lectura, campos de caja */
+  --td-texto-lg: 18px;   /* títulos de sección y de diálogo */
+  --td-texto-xl: 22px;   /* título de pantalla */
+  --td-texto-2xl: 28px;  /* totales */
+  --td-texto-3xl: 36px;  /* total a cobrar y vuelto */
+  --td-interlineado: 1.45;
+  --td-interlineado-titulo: 1.2;
+  --td-peso-normal: 400;
+  --td-peso-medio: 500;  /* etiquetas, botones */
+  --td-peso-fuerte: 600; /* títulos y totales */
+
+  /* Espaciado (base 4) */
+  --td-esp-1: 4px;
+  --td-esp-2: 8px;
+  --td-esp-3: 12px;
+  --td-esp-4: 16px;
+  --td-esp-5: 20px;
+  --td-esp-6: 24px;
+  --td-esp-8: 32px;
+  --td-esp-10: 40px;
+  --td-esp-12: 48px;
+
+  /* Medidas de controles */
+  --td-control-alto: 36px;        /* escritorio con mouse y teclado */
+  --td-control-alto-grande: 48px; /* acción principal de caja y pantallas táctiles */
+  --td-tabla-fila: 36px;
+  --td-tabla-fila-comoda: 44px;   /* táctil */
+
+  /* Radios */
+  --td-radio-sm: 4px;   /* insignias, casillas */
+  --td-radio: 6px;      /* botones y campos */
+  --td-radio-lg: 8px;   /* tarjetas y diálogos */
+  --td-radio-total: 999px;
+
+  /* Sombras: solo lo que flota */
+  --td-sombra-menu: 0 4px 12px rgb(10 24 38 / 0.12), 0 1px 3px rgb(10 24 38 / 0.08);
+  --td-sombra-dialogo: 0 12px 32px rgb(10 24 38 / 0.18), 0 2px 6px rgb(10 24 38 / 0.10);
+
+  /* Movimiento */
+  --td-dur-rapida: 120ms;
+  --td-dur: 180ms;
+  --td-curva: cubic-bezier(0.2, 0, 0, 1); /* ease-out */
+}
+
+[data-tema="oscuro"] {
+  --td-fondo: #0e1620;
+  --td-superficie: #141e2a;
+  --td-superficie-2: #1c2836;
+  --td-borde-suave: #243243;
+  --td-borde: #2f3f52;
+  --td-borde-control: #6b7d91;
+  --td-texto: #e5eaf0;
+  --td-texto-2: #a8b4c2;
+  --td-texto-3: #8796a7;
+  --td-acento: #2f6fae;
+  --td-acento-hover: #265c92;
+  --td-acento-fondo: #152a40;
+  --td-acento-borde: #2c4d70;
+  --td-acento-texto: #86b6e6;
+  --td-sobre-acento: #f5f8fb;
+  --td-foco: #6aa8e4;
+  --td-peligro: #c0362b;
+  --td-peligro-fondo: #3a1714;
+  --td-peligro-texto: #f19a90;
+  --td-exito: #18794e;
+  --td-exito-fondo: #112d22;
+  --td-exito-texto: #7fd1a6;
+  --td-aviso-fondo: #33260f;
+  --td-aviso-texto: #f2c46e;
+  --td-sombra-menu: 0 4px 12px rgb(0 0 0 / 0.45);
+  --td-sombra-dialogo: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --td-dur-rapida: 0ms; --td-dur: 0ms; }
+}

@@ -20,8 +20,9 @@ Pedidos y entregas de diseño de UI. El diseño de cada feature que toca la inte
 | Ruta | Quién la escribe | Qué es |
 |---|---|---|
 | `pedidos/<slug>.md` | Director | Qué hay que diseñar: objetivo, datos, acciones, reglas, estados, restricciones. Plantilla: `pedidos/_plantilla.md` |
-| `entregas/<slug>.md` | Diseñador | Cómo queda: mockup, componentes, textos exactos, estados, tokens. Plantilla: `entregas/_plantilla.md` |
-| `inventario.md` | Una vez, a pedido (por ejemplo: "director, relevá la UI actual en design/inventario.md sin tocar código") | La UI actual tal como está en el código. Base para armar el Design System |
+| `entregas/<slug>.md`, `<slug>.html` y `<slug>/` | Diseñador (skill `disenar`) | Cómo queda: componentes, textos exactos, estados, tokens; el mockup final con un estado por `#estado=<nombre>` y sus capturas. Plantilla: `entregas/_plantilla.md` |
+| `sistema/` | La skill `sistema-diseno` (diseñador o el usuario) | `PRODUCTO.md` (quién usa y en qué contexto), `SISTEMA.md` (qué hereda de la base compartida y qué agrega) y `base/` (copia de la base) |
+| `inventario.md` y `capturas/inventario/` | La skill `sistema-diseno` | La UI actual tal como está en el código, con capturas |
 
 ## Slug
 
@@ -29,10 +30,4 @@ kebab-case, corto y descriptivo (`cierre-de-caja`, `alta-cliente-rapida`). **El 
 
 ## Para el diseñador
 
-Necesita acceso de escritura a esta carpeta (en la app de Claude, con la carpeta del repo conectada).
-
-
-1. Leé `pedidos/<slug>.md`, `inventario.md` y el Design System.
-2. Diseñá y discutí con el usuario hasta que esté aprobado.
-3. Escribí `entregas/<slug>.md` con `entregas/_plantilla.md`. Todo lo que el programador necesite tiene que estar ahí: lo que no esté, no se implementa (vuelve como duda).
-4. Si cambiaste tokens, editá también sus archivos en el código y listalos en la entrega. No toques otro código.
+En la app de Claude, con la carpeta del repo conectada (necesita escribir acá) y la skill `totodev:disenar`: "Usá la skill totodev:disenar y diseñá el pedido <slug>". La skill dice cómo: encuadre, 2 o 3 variantes para elegir, estados y textos con los tokens del sistema, autocrítica y la entrega (`entregas/<slug>.md` + mockup `entregas/<slug>.html`). Lo que no esté en la entrega o el mockup no se implementa: vuelve como duda.

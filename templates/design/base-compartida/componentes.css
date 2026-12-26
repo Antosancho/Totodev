@@ -1,0 +1,88 @@
+/* Componentes comunes de la base compartida: referencia de medidas y estados, solo con tokens de tokens.css.
+   Cada proyecto los implementa en su stack (componente propio, variante de shadcn…) con las mismas medidas.
+   Los mockups del diseñador pueden enlazar este archivo tal cual. Reglas: BASE.md. */
+
+/* ---------- Botón ---------- */
+.td-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--td-esp-2);
+  height: var(--td-control-alto); padding: 0 var(--td-esp-4);
+  font: var(--td-peso-medio) var(--td-texto-base)/1 var(--td-fuente);
+  color: var(--td-texto); background: var(--td-superficie);
+  border: 1px solid var(--td-borde-control); border-radius: var(--td-radio);
+  cursor: pointer; white-space: nowrap; /* hover sin transición: reglas-ui M2 */
+}
+.td-boton:hover { background: var(--td-superficie-2); }
+.td-boton:focus-visible { outline: 2px solid var(--td-foco); outline-offset: 2px; }
+.td-boton:disabled, .td-boton[aria-disabled="true"] { color: var(--td-texto-3); border-color: var(--td-borde); background: var(--td-superficie); cursor: not-allowed; }
+
+.td-boton--primario { color: var(--td-sobre-acento); background: var(--td-acento); border-color: var(--td-acento); }
+.td-boton--primario:hover { background: var(--td-acento-hover); border-color: var(--td-acento-hover); }
+.td-boton--peligro { color: var(--td-sobre-acento); background: var(--td-peligro); border-color: var(--td-peligro); }
+.td-boton--peligro:hover { filter: brightness(0.92); }
+.td-boton--fantasma { background: transparent; border-color: transparent; color: var(--td-acento-texto); }
+.td-boton--fantasma:hover { background: var(--td-acento-fondo); }
+.td-boton--grande { height: var(--td-control-alto-grande); padding: 0 var(--td-esp-6); font-size: var(--td-texto-md); }
+
+/* Cargando: conserva texto y ancho; el indicador va al lado. Con aria-busy no recibe otro clic. */
+.td-boton[aria-busy="true"] { pointer-events: none; }
+.td-boton[aria-busy="true"]::after {
+  content: ""; width: 14px; height: 14px; border-radius: var(--td-radio-total);
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: td-girar 700ms linear infinite;
+}
+@keyframes td-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .td-boton[aria-busy="true"]::after { animation: none; border-right-color: currentColor; opacity: 0.6; } }
+
+/* Atajo dentro del botón o del tooltip */
+.td-atajo {
+  font: var(--td-peso-medio) var(--td-texto-xs)/1 var(--td-fuente-mono);
+  padding: 2px var(--td-esp-1); border-radius: var(--td-radio-sm);
+  border: 1px solid currentColor; opacity: 0.75;
+}
+
+/* ---------- Campo: etiqueta + control + ayuda o error ---------- */
+.td-campo { display: grid; gap: var(--td-esp-1); align-content: start; }
+.td-campo label { font: var(--td-peso-medio) var(--td-texto-sm)/1.3 var(--td-fuente); color: var(--td-texto-2); }
+.td-campo input, .td-campo select, .td-campo textarea {
+  height: var(--td-control-alto); padding: 0 var(--td-esp-3);
+  font: var(--td-peso-normal) var(--td-texto-base)/1.3 var(--td-fuente);
+  color: var(--td-texto); background-color: var(--td-superficie);
+  border: 1px solid var(--td-borde-control); border-radius: var(--td-radio);
+}
+.td-campo textarea { height: auto; min-height: calc(var(--td-control-alto) * 2); padding: var(--td-esp-2) var(--td-esp-3); }
+.td-campo option { color: var(--td-texto); background-color: var(--td-superficie); }
+.td-campo input::placeholder { color: var(--td-texto-3); }
+.td-campo :is(input, select, textarea):focus-visible { outline: 2px solid var(--td-foco); outline-offset: 0; border-color: var(--td-foco); }
+.td-campo :is(input, select, textarea):disabled { color: var(--td-texto-3); background-color: var(--td-superficie-2); border-color: var(--td-borde); }
+.td-campo .td-ayuda { font-size: var(--td-texto-sm); color: var(--td-texto-2); }
+.td-campo .td-error { font-size: var(--td-texto-sm); color: var(--td-peligro-texto); }
+.td-campo [aria-invalid="true"] { border-color: var(--td-peligro); }
+.td-campo input.td-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tabla ---------- */
+.td-tabla { width: 100%; border-collapse: collapse; font: var(--td-texto-base)/1.3 var(--td-fuente); color: var(--td-texto); background: var(--td-superficie); }
+.td-tabla th {
+  position: sticky; top: 0; z-index: 1;
+  height: var(--td-tabla-fila); padding: 0 var(--td-esp-3); text-align: left;
+  font-size: var(--td-texto-sm); font-weight: var(--td-peso-medio); color: var(--td-texto-2);
+  background: var(--td-superficie-2); border-bottom: 1px solid var(--td-borde);
+}
+.td-tabla td { height: var(--td-tabla-fila); padding: 0 var(--td-esp-3); border-bottom: 1px solid var(--td-borde-suave); }
+.td-tabla tbody tr:hover { background: var(--td-superficie-2); }
+.td-tabla tbody tr[aria-selected="true"] { background: var(--td-acento-fondo); box-shadow: inset 3px 0 0 var(--td-acento); }
+.td-tabla tbody tr:focus-visible { outline: 2px solid var(--td-foco); outline-offset: -2px; }
+.td-tabla .td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.td-tabla--comoda td, .td-tabla--comoda th { height: var(--td-tabla-fila-comoda); }
+
+/* ---------- Insignia de estado: siempre con texto ---------- */
+.td-estado {
+  display: inline-flex; align-items: center; gap: var(--td-esp-1);
+  padding: 2px var(--td-esp-2); border-radius: var(--td-radio-sm);
+  font: var(--td-peso-medio) var(--td-texto-sm)/1.3 var(--td-fuente);
+  color: var(--td-texto-2); background: var(--td-superficie-2);
+}
+.td-estado::before { content: ""; width: 6px; height: 6px; border-radius: var(--td-radio-total); background: currentColor; }
+.td-estado--exito { color: var(--td-exito-texto); background: var(--td-exito-fondo); }
+.td-estado--aviso { color: var(--td-aviso-texto); background: var(--td-aviso-fondo); }
+.td-estado--peligro { color: var(--td-peligro-texto); background: var(--td-peligro-fondo); }
+.td-estado--info { color: var(--td-acento-texto); background: var(--td-acento-fondo); }

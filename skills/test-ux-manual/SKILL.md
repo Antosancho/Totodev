@@ -7,6 +7,8 @@ description: "Usar cuando el usuario pida testear a mano, como usuario o tester 
 
 Objetivo: usar el sistema como lo haría un usuario real (sin atajos de código), detectar errores funcionales y fricciones de usabilidad, y entregar un informe accionable.
 
+Para recorrer las tareas clave de punta a punta con friction log y semáforo, usá `recorrido`. Para comparar la app con una entrega de diseño, `verificar-ui`.
+
 ## 1. Preparación (antes de tocar nada)
 - Confirmar qué sistema se testea y cómo se abre (ejecutable instalado, `npm start` ya corriendo, URL local o pública).
 - Elegir la herramienta:

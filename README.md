@@ -11,25 +11,46 @@ flowchart TD
     U([Vos]) -->|/totodev:director| D[Director<br/>entiende, pregunta una vez,<br/>elige tipo y modo]
     D -->|¿toca UI?| P{Diseño}
     P -->|sí, sin entrega| PE[design/pedidos/slug.md<br/>el director frena]
-    PE --> DS([Diseñador<br/>fuera de Claude Code])
+    PE --> DS([Diseñador<br/>skill disenar, fuera de Claude Code])
     DS --> EN[design/entregas/slug.md]
     EN -->|"ya está el diseño"| D
     P -->|no, o ya hay entrega| PL[Planificador<br/>escribe el plan]
     PL --> CK[Checkpoint git<br/>rama totodev/slug]
     CK --> PR[Programador<br/>OpenCode + modelo barato]
-    PR --> V[Director verifica<br/>tests, diff, alcance]
-    V --> R[Revisor<br/>sin shell, hallazgos + veredicto]
+    PR --> V[Director verifica<br/>tests, diff, alcance;<br/>juez visual si hay entrega]
+    V --> R[Revisor<br/>sin shell, revisión en .plans/NN.revision.md]
     R -->|Must fix| PR
-    R -->|Ship| C([Cierre: tabla, atajos pendientes,<br/>propuestas])
+    R -->|Ship| PM[Pre-merge<br/>suite completa; revisor solo si hace falta]
+    PM --> C([Cierre: tabla, atajos pendientes,<br/>propuestas])
 ```
 
 1. **Pedido.** Le contás al director qué querés. Reformula lo que entendió y te hace **una sola ronda** de preguntas.
 2. **Tipo y modo.** Decide si es feature, bug fix, refactor, prototipo, investigación o rendimiento, y si va en una parte (A), varias (B) o es delicado (C: datos, plata, seguridad, con planificador Opus y revisión del plan).
-3. **Diseño (solo si toca UI).** Escribe un pedido de diseño en el repo y se detiene. Lo llevás al diseñador (por ejemplo, Claude en la app con un Design System). Cuando el diseñador deja la entrega, el director sigue y nadie toma decisiones de UI que la entrega no tenga.
-4. **Plan → código → verificación → revisión.** El planificador escribe un plan sin ambigüedades; el programador lo ejecuta paso a paso; el director corre los tests y arma el diff; el revisor compara contra el pedido, el plan y la entrega de diseño. Hasta 3 intentos por parte, con un modelo de respaldo.
+3. **Diseño (solo si toca UI).** Escribe un pedido de diseño en el repo y se detiene. Lo llevás al diseñador (por ejemplo, Claude en la app con la skill `disenar`: encuadre, 2 o 3 variantes para que elijas, estados, autocrítica con `reglas-ui`). Cuando el diseñador deja la entrega y el mockup, el director sigue y nadie toma decisiones de UI que la entrega no tenga. Al verificar, un juez visual compara capturas de la app con el mockup.
+4. **Plan → código → verificación → revisión.** El planificador escribe un plan sin ambigüedades; el programador lo ejecuta paso a paso; el director corre los tests y arma el diff; el revisor compara contra el pedido, el plan y la entrega de diseño, deja la revisión completa en un archivo y al director le devuelve solo el resumen. Hasta 3 intentos por parte, con un modelo de respaldo. Antes de cerrar, suite completa; el revisor de pre-merge entra solo en modo C, refactor, partes en paralelo, 3+ partes, si la única parte la autorrevisó el director o si pediste una revisión previa a merge.
 5. **Cierre.** Tabla de partes, atajos que quedaron pendientes y propuestas para más adelante. No hace push.
 
 Cada rol también se usa solo: `/totodev:plan`, `/totodev:programar`, `/totodev:revisar`, `/totodev:prompt` (reescribe tu pedido), `/totodev:ponytail-audit`, `/totodev:bombadil`, `/totodev:test-ux-manual`.
+
+## Novedades de la 0.8: diseño de UI
+
+- **Base compartida** (`templates/design/base-compartida/`): tokens por rol en tema claro y oscuro con contraste AA, escalas de texto y espaciado, y cuatro componentes (botón, campo, tabla, insignia de estado). Abrí `muestra.html` para verla y cambiá la marca en `tokens.css`.
+- **`sistema-diseno`:** arma `design/sistema/` de cada proyecto (producto, qué hereda y qué agrega, tokens, inventario con capturas).
+- **`disenar`:** la skill del diseñador, con variantes, elección, estados, autocrítica y mockup final por estado.
+- **`reglas-ui`:** checklist comprobable de UI para apps de gestión y POS (teclado, foco, importes, formularios, estados, contraste, movimiento, textos), con IDs que citan el plan, el revisor y el juez.
+- **Compuerta de UI en `plan`** (elemento → componente y medida → token) y **`tools/ui-lint.mjs`** sin IA.
+- **`verificar-ui`:** juez visual con capturas de la app (Electron por CDP o web) contra el mockup, y paridad visual por diff de imagen. Para levantar la app con datos de prueba: `TotoDev UI: <comando> · <cdp:9222 | url>` en el `CLAUDE.md`.
+- **`recorrido`:** friction log de las tareas clave y semáforo en `design/recorridos.md`.
+
+## Novedades de la 0.7
+
+- **Menos tokens:** el revisor y el planificador no cargan el `CLAUDE.md` del proyecto (lo reciben por ruta en cada encargo), y el director propone una vez una "dieta" que deja el `CLAUDE.md` como índice corto con el detalle en `docs/modulos/` (`skills/director/references/dieta-claude-md.md`, control `tools/dieta-check.mjs`).
+- **Director en Sonnet:** diez compuertas con el archivo que prueba cada una, tabla de escalamiento y consulta Opus puntual. Recomendado `"model": "sonnet"` en `.claude/settings.local.json`.
+- **Modo por parte** (siete preguntas verificables); la revisión del plan solo en partes C; Opus solo para planificar partes C y para el pre-merge de lotes con partes C.
+- **Planes sin código literal**, con presupuesto por modo (`tools/plan-check.mjs`).
+- **Una sesión de director por lote** con `estado.md` y `handoff.md`.
+- **Ejecutor por defecto:** el agente `programador` en Sonnet con esfuerzo medio; OpenCode con modelo barato (`modelo_ejecutor`) solo si lo pedís o anotás `ejecutor: opencode`.
+- **Paralelo activado por defecto:** el director divide la tarea para que las partes queden independientes y las corre a la vez en worktrees; secuencia solo si lo pedís o si es inviable (`references/paralelo.md`).
 
 ## Instalación
 
@@ -49,7 +70,7 @@ Al habilitarlo, Claude Code te pregunta lo necesario para personalizarlo (despu�
 | `carpeta_diseno` | Carpeta de pedidos y entregas de diseño | `design/` |
 | `disenador` | Dónde se diseña (aparece en el mensaje del pedido) | la app de Claude |
 
-Por proyecto: una línea `TotoDev diseño: <carpeta>` en el `CLAUDE.md` del repo cambia la carpeta de diseño solo para ese proyecto.
+Por proyecto: una línea `TotoDev diseño: <carpeta>` en el `CLAUDE.md` del repo cambia la carpeta de diseño solo para ese proyecto, y una línea `TotoDev UI: <comando con datos de prueba> · <cdp:9222 | url>` le dice al juez visual cómo levantar la app.
 
 Requisitos: Claude Code reciente (con `userConfig` en plugins), Git, Node (para `tools/solapamiento.mjs`) y, para ejecutar con modelos baratos, [OpenCode](https://opencode.ai) con un proveedor configurado (por ejemplo OpenRouter). Sin OpenCode, programa el agente `programador` (Sonnet). Funciona en Windows (PowerShell) y en Linux/macOS (Bash).
 
@@ -62,7 +83,7 @@ Recomendado:
 
 | Rol o skill | Qué hace |
 |---|---|
-| `director` | Coordina todo; dueño de git y de la verificación |
+| `director` | Coordina todo; dueño de git y de la verificación. Detalle en `references/` (`ruteo`, `entorno`, y `diseno`, `paralelo`, `contexto` cuando aplican) |
 | `plan` + agente `planificador` | Diseña y escribe el plan |
 | `programar` + agente `programador` | Ejecuta un plan (en OpenCode o con Sonnet) |
 | `revisar` + agente `revisor` | Revisa plan, parte o lote; sin shell |
@@ -72,7 +93,12 @@ Recomendado:
 | `bombadil` | Tests de propiedades (fuzzing) de UI con Bombadil |
 | `test-ux-manual` | Prueba manual como usuario (desde la app de Claude) |
 | `afinar-lectura-facturas` | Método para medir y mejorar la lectura de comprobantes con IA (orientado a Argentina) |
-| `templates/design/` | README y plantillas de pedido y entrega de diseño |
+| `reglas-ui` | Reglas comprobables de UI para gestión y POS, con su porqué |
+| `sistema-diseno` | Sistema de diseño del proyecto sobre la base compartida |
+| `disenar` | El diseñador: del pedido a la entrega con mockup |
+| `verificar-ui` | Juez visual: app contra mockup, y paridad visual |
+| `recorrido` | Friction log de tareas clave y semáforo |
+| `templates/design/` | README, plantillas de pedido y entrega, y la base compartida (`base-compartida/`) |
 
 ### Opcionales: contexto y memoria
 
@@ -91,6 +117,9 @@ CodeGraph no ve el IPC de Electron; para eso está `tools/ipc-map.ps1`, que el d
 |---|---|
 | `tools/ipc-map.ps1` | Lista cada canal IPC con su lado main y su lado renderer/preload, y marca los que tienen un solo lado o no se pudieron resolver |
 | `tools/solapamiento.mjs` | Cruza los "Archivos permitidos" de las partes: dice si pueden ir en paralelo y qué archivos tocó una parte fuera de su lista (Node, sin dependencias; tests en `solapamiento.test.mjs`) |
+| `tools/plan-check.mjs` | Control mecánico de planes: modo contra los archivos, presupuesto, código literal sin marcar y, con entrega de diseño, las secciones de UI |
+| `tools/ui-lint.mjs` | Lint de UI sin IA, con el ID de `reglas-ui` de cada marca (tests en `ui-lint.test.mjs`) |
+| `tools/capturar-ui.mjs` | Capturas para el juez visual y diff de imagen para paridad visual (Playwright, instalado aparte en una carpeta de caché) |
 | `tools/sync-terceros.ps1` | Actualiza Ponytail, Pstack y Thermo-nuclear desde GitHub y muestra qué cambió |
 | `templates/opencode.v1.json`, `opencode.v2.jsonc` | Permisos de OpenCode que reducen el riesgo en proyectos con datos sensibles |
 

@@ -1,7 +1,7 @@
 {
   "name": "totodev",
-  "version": "0.5.0",
-  "description": "TotoDev: equipo de desarrollo coordinado en Claude Code. El director reparte por tipo de tarea y modo, el planificador diseña con principios de Pstack, los programadores ejecutan con Ponytail en modelos baratos (OpenCode) y el revisor controla. Paso de diseño de UI previo (pedido/entrega por archivos), React, Electron Forge, Modern Web, test UX, Bombadil y lectura de comprobantes con IA. Se configura al habilitarlo.",
+  "version": "0.8.0",
+  "description": "TotoDev: equipo de desarrollo coordinado en Claude Code. El director reparte por tipo de tarea y modo, el planificador diseña con principios de Pstack, los programadores ejecutan con Ponytail en modelos baratos (OpenCode) y el revisor controla. Diseño de UI: base compartida, sistema por proyecto, diseñador con variantes, reglas de UI, lint y juez visual por capturas, y recorridos. React, Electron Forge, Modern Web, test UX, Bombadil y lectura de comprobantes con IA. Se configura al habilitarlo.",
   "author": {
     "name": "Antonio"
   },
@@ -14,7 +14,9 @@
     "react",
     "electron",
     "opencode",
-    "bombadil"
+    "bombadil",
+    "design-system",
+    "ui"
   ],
   "userConfig": {
     "usuario": {
